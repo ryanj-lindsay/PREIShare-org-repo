@@ -176,7 +176,29 @@ export type Database = {
       }
     }
     Views: { [_ in never]: never }
-    Functions: { [_ in never]: never }
+    Functions: {
+      /** supabase/migrations/20250315000001_match_properties_function.sql */
+      match_properties: {
+        Args: {
+          /** pgvector text form "[0.1,0.2,...]" of a 384-number gte-small embedding */
+          query_embedding: string
+          match_count?: number
+          min_similarity?: number
+        }
+        Returns: {
+          id: string
+          title: string
+          description: string | null
+          city: string
+          state: string
+          property_type: string
+          unit_count: number | null
+          status: string
+          /** 1 - cosine distance; higher = more similar */
+          similarity: number
+        }[]
+      }
+    }
     Enums: { [_ in never]: never }
     CompositeTypes: { [_ in never]: never }
   }
