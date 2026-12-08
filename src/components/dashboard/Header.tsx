@@ -3,10 +3,7 @@ import type { ReactNode } from 'react'
 export interface HeaderProps {
   /** Heading for the current page, from navConfig. */
   title: string
-  /**
-   * Name shown in the investor placeholder. Demo UI only: there is no sign-in yet,
-   * so this is a label, not a real session.
-   */
+  /** Who is signed in (the sponsor's email), or a demo label when none is given. */
   investorLabel?: string
   /** Optional controls on the right of the bar, such as the mobile menu button. */
   actions?: ReactNode
@@ -24,7 +21,7 @@ function initials(name: string): string {
 
 /**
  * Dashboard top bar: PREIshare branding, the current page's heading, a reminder that every
- * figure is mock data, and a placeholder for the investor who will be signed in later.
+ * figure on the mock widgets is sample data, and who is signed in.
  */
 export default function Header({ title, investorLabel = 'Demo investor', actions }: HeaderProps) {
   return (
@@ -40,8 +37,8 @@ export default function Header({ title, investorLabel = 'Demo investor', actions
           Mock data — not live
         </span>
         <span
-          className="inline-flex items-center gap-2 rounded-full border border-[var(--chip-line)] px-2 py-1 text-xs font-semibold text-[var(--sea-ink-soft)]"
-          title="Placeholder — sign-in is not built yet"
+          className="inline-flex max-w-full items-center gap-2 rounded-full border border-[var(--chip-line)] px-2 py-1 text-xs font-semibold text-[var(--sea-ink-soft)]"
+          title="Signed in as"
         >
           <span
             aria-hidden="true"
@@ -49,7 +46,7 @@ export default function Header({ title, investorLabel = 'Demo investor', actions
           >
             {initials(investorLabel)}
           </span>
-          {investorLabel}
+          <span className="truncate">{investorLabel}</span>
         </span>
         {actions}
       </div>
