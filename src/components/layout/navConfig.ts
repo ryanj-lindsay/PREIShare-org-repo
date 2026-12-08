@@ -5,6 +5,7 @@ export type DashboardPath =
   | '/dashboard/deals'
   | '/dashboard/profile'
   | '/dashboard/listings'
+  | '/dashboard/properties'
 
 /** One dashboard area: what the link says, where it goes, and the heading its page shows. */
 export interface NavItem {
@@ -26,11 +27,13 @@ export const navConfig: readonly NavItem[] = [
   { label: 'Deals', path: '/dashboard/deals', title: 'Open deals' },
   { label: 'Profile', path: '/dashboard/profile', title: 'Your profile' },
   { label: 'Listings', path: '/dashboard/listings', title: 'Your property listings' },
+  { label: 'Properties', path: '/dashboard/properties', title: 'Your properties' },
 ]
 
 /** Headings for dashboard pages that are not nav destinations themselves. */
 const extraTitles: Record<string, string> = {
   '/dashboard/listings/new': 'New property listing',
+  '/dashboard/properties/new': 'Add a property',
 }
 
 /** The nav item for a URL path (a trailing slash is ignored), or undefined if it is not a dashboard page. */

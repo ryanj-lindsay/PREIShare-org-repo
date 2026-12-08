@@ -21,8 +21,9 @@ export interface AppShellProps {
 export default function AppShell({ children, investorLabel, onSignOut }: AppShellProps) {
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const title = pageTitle(pathname)
-  // Listings come from Postgres; the other dashboard pages still show MOCK_* sample data.
-  const showsMockData = !pathname.startsWith('/dashboard/listings')
+  // Listings and properties come from Postgres; the other dashboard pages still show MOCK_* data.
+  const showsMockData =
+    !pathname.startsWith('/dashboard/listings') && !pathname.startsWith('/dashboard/properties')
 
   return (
     <div className="dashboard-shell page-wrap px-4 pb-10 pt-6 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-6">
