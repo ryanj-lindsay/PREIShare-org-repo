@@ -28,7 +28,7 @@ function SignupPage() {
     if (password.length < 8) return 'Use a password of at least 8 characters.'
 
     // Browser client: public URL + anon key only.
-    const { data, error } = await signUpWithPassword(email, password, `${window.location.origin}/auth/login`)
+    const { data, error } = await signUpWithPassword(email, password, `${window.location.origin}/login`)
     if (error) return error.message
 
     if (data.session) {
@@ -50,7 +50,7 @@ function SignupPage() {
         {checkEmailFor ? (
           <p role="status" className="m-0 text-[var(--sea-ink)]">
             Check <strong>{checkEmailFor}</strong> for a confirmation link, then{' '}
-            <Link to="/auth/login">sign in</Link>.
+            <Link to="/login">sign in</Link>.
           </p>
         ) : (
           <EmailPasswordForm
@@ -61,7 +61,7 @@ function SignupPage() {
           />
         )}
         <p className="mb-0 mt-6 text-sm text-[var(--sea-ink-soft)]">
-          Already have an account? <Link to="/auth/login">Sign in</Link>
+          Already have an account? <Link to="/login">Sign in</Link>
         </p>
       </section>
     </main>

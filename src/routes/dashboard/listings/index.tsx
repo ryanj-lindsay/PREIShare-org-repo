@@ -11,7 +11,7 @@ export const Route = createFileRoute('/dashboard/listings/')({
   loader: async ({ location }) => {
     const result = await listMyListings()
     if (!result.ok && result.code === 'not_authenticated') {
-      throw redirect({ to: '/auth/login', search: { redirect: location.href } })
+      throw redirect({ to: '/login', search: { redirect: location.href } })
     }
     return result
   },

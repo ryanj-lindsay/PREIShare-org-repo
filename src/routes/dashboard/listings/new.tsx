@@ -21,7 +21,7 @@ function NewListingPage() {
       return null
     }
     if (result.code === 'not_authenticated') {
-      await router.navigate({ to: '/auth/login', search: { redirect: '/dashboard/listings/new' } })
+      await router.navigate({ to: '/login', search: { redirect: '/dashboard/listings/new' } })
       return null
     }
     return { message: result.message, fieldErrors: result.fieldErrors }
