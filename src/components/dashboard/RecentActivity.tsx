@@ -2,10 +2,14 @@ import type { ActivityItem } from '../../data/mock-dashboard'
 import { formatDate, formatUsd } from '../../lib/format'
 
 export interface RecentActivityProps {
+  /** Activity entries, newest first. Today the page passes MOCK_ACTIVITY; an empty list shows the empty state. */
   items: readonly ActivityItem[]
 }
 
-/** The investor's latest events, newest first, with money in or out when there is any. */
+/**
+ * The investor's latest events, newest first: date, description, and money in or out when
+ * there is any. Presentational only: no data fetching and no navigation.
+ */
 export default function RecentActivity({ items }: RecentActivityProps) {
   return (
     <section className="island-shell rounded-2xl p-5" aria-labelledby="recent-activity-heading">
@@ -19,7 +23,7 @@ export default function RecentActivity({ items }: RecentActivityProps) {
           {items.map((item) => (
             <li key={item.id} className="flex flex-wrap justify-between gap-x-4 gap-y-1 text-sm">
               <span>
-                <span className="block text-[var(--sea-ink)]">{item.description}</span>
+                <span className="block break-words text-[var(--sea-ink)]">{item.description}</span>
                 <time dateTime={item.date} className="text-xs text-[var(--sea-ink-soft)]">
                   {formatDate(item.date)}
                 </time>
