@@ -111,11 +111,16 @@ export type Database = {
         Relationships: []
       }
       properties: {
-        /** A property a sponsor owns or manages; sponsor_id is the owner (= auth.uid()). */
+        /**
+         * A property a sponsor owns or manages (sponsor_id = auth.uid()), or a public PREIshare sample
+         * catalog row (sponsor_id null). embedding is pgvector vector(384); PostgREST returns it as text.
+         */
         Row: {
           id: string
-          sponsor_id: string
-          name: string
+          sponsor_id: string | null
+          title: string
+          description: string | null
+          embedding: string | null
           address_line1: string
           city: string
           state: string
@@ -130,7 +135,9 @@ export type Database = {
         Insert: {
           id?: string
           sponsor_id?: string
-          name: string
+          title: string
+          description?: string | null
+          embedding?: string | null
           address_line1: string
           city: string
           state: string
@@ -144,7 +151,9 @@ export type Database = {
         Update: {
           id?: string
           sponsor_id?: string
-          name?: string
+          title?: string
+          description?: string | null
+          embedding?: string | null
           address_line1?: string
           city?: string
           state?: string

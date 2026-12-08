@@ -14,13 +14,14 @@ import { PROPERTY_STATUSES } from './properties'
  * The insert runs in a server function through the server-only, session-aware client
  * (src/lib/supabase.server.ts). The owner (sponsor_id) is taken from the verified session, never
  * from the form, and the INSERT policy `WITH CHECK (sponsor_id = auth.uid())` backs that up in
- * Postgres. Columns match supabase/migrations/20250321000000_sponsors_properties_rls.sql.
+ * Postgres. Columns match supabase/migrations/20250321000000_sponsors_properties_rls.sql as altered by
+ * 20250315000000_enable_pgvector_properties.sql (name → title).
  */
 
-const FIELDS = ['name', 'address_line1', 'city', 'state', 'postal_code', 'property_type', 'unit_count', 'status'] as const
+const FIELDS = ['title', 'address_line1', 'city', 'state', 'postal_code', 'property_type', 'unit_count', 'status'] as const
 type Field = (typeof FIELDS)[number]
 type FieldErrors = Partial<Record<Field, string>>
-type PropertyValues = Omit<PropertyInsert, 'id' | 'sponsor_id' | 'created_at' | 'updated_at'>
+type PropertyValues = Omit<PropertyInsert, 'id' | 'sponsor_id' | 'description' | 'embedding' | 'created_at' | 'updated_at'>
 
 const TYPE_VALUES = new Set<string>(PROPERTY_TYPES.map((type) => type.value))
 const STATUS_VALUES = new Set<string>(PROPERTY_STATUSES.map((status) => status.value))
@@ -31,8 +32,8 @@ function validateProperty(input: unknown): { ok: true; values: PropertyValues } 
   const text = (field: Field) => (typeof source[field] === 'string' ? (source[field] as string).trim() : '')
   const fieldErrors: FieldErrors = {}
 
-  const name = text('name')
-  if (name.length < 3 || name.length > 120) fieldErrors.name = 'Name must be 3–120 characters.'
+  const title = text('title')
+  if (title.length < 3 || title.length > 120) fieldErrors.title = 'Name must be 3–120 characters.'
   const address = text('address_line1')
   if (!address || address.length > 200) fieldErrors.address_line1 = 'Enter the street address.'
   const city = text('city')
@@ -55,7 +56,7 @@ function validateProperty(input: unknown): { ok: true; values: PropertyValues } 
   return {
     ok: true,
     values: {
-      name,
+      title,
       address_line1: address,
       city,
       state,
@@ -108,7 +109,7 @@ export const Route = createFileRoute('/dashboard/properties/new')({
 })
 
 const EMPTY: Record<Field, string> = {
-  name: '',
+  title: '',
   address_line1: '',
   city: '',
   state: '',
@@ -197,7 +198,7 @@ function NewPropertyPage() {
           </p>
         ) : null}
 
-        {field('name', 'Property name', <input id={id('name')} value={values.name} onChange={(e) => update('name', e.target.value)} className={inputClass} {...describe('name')} />)}
+        {field('title', 'Property name', <input id={id('title')} value={values.title} onChange={(e) => update('title', e.target.value)} className={inputClass} {...describe('title')} />)}
         {field('address_line1', 'Street address', <input id={id('address_line1')} autoComplete="street-address" value={values.address_line1} onChange={(e) => update('address_line1', e.target.value)} className={inputClass} {...describe('address_line1')} />)}
 
         <div className="grid gap-4 sm:grid-cols-3">

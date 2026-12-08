@@ -29,7 +29,7 @@ export const listMyProperties = createServerFn({ method: 'GET' }).handler(
     const { data, error } = await supabase
       .from('properties')
       .select('*')
-      .eq('sponsor_id', user.id) // RLS already limits rows to the owner; this states the intent.
+      .eq('sponsor_id', user.id) // required: RLS also lets signed-in users read public catalog rows (sponsor_id null)
       .order('created_at', { ascending: false })
 
     if (error) {
@@ -82,7 +82,7 @@ function PropertyCard({ property }: { property: PropertyRow }) {
   return (
     <article className="island-shell rounded-2xl p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <h2 className="m-0 break-words text-lg font-semibold text-[var(--sea-ink)]">{property.name}</h2>
+        <h2 className="m-0 break-words text-lg font-semibold text-[var(--sea-ink)]">{property.title}</h2>
         <span className="rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-3 py-1 text-xs font-semibold text-[var(--sea-ink-soft)]">
           {labelFor(PROPERTY_STATUSES, property.status)}
         </span>
