@@ -45,6 +45,14 @@
   flex-direction: column;
 }
 
+/* MobileNav's open panel: an opaque surface (--foam is solid in light and dark themes)
+   so the page behind it does not show through the links. */
+.dashboard-menu-panel {
+  border: 1px solid var(--line);
+  background: var(--foam);
+  box-shadow: 0 22px 44px rgba(30, 90, 72, 0.16);
+}
+
 /* Wide tables scroll inside their own panel instead of stretching the page. */
 .dashboard-scroll {
   max-width: 100%;

@@ -5,7 +5,8 @@ import NavItems from '../layout/NavItems'
 /**
  * Phone and tablet navigation: a Menu button that opens and closes the same four links the
  * desktop Sidebar shows. Hidden from the lg breakpoint (1024 px) up. The menu closes itself
- * when the investor picks a page.
+ * when the investor picks a page. The open panel spans the width of the Header (which is
+ * position: relative), so it never runs off the edge of a narrow screen.
  */
 export default function MobileNav() {
   const [open, setOpen] = useState(false)
@@ -17,10 +18,12 @@ export default function MobileNav() {
   }, [pathname])
 
   return (
-    <div className="relative lg:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
-        className="inline-flex items-center gap-2 rounded-xl border border-[var(--chip-line)] bg-[var(--chip-bg)] px-3 py-2 text-sm font-semibold text-[var(--sea-ink)]"
+        // Fixed width so the label switching between "Menu" and "Close menu" cannot rewrap the
+        // header and push the page down; min-h-10 keeps a 40 px tap target like the nav links.
+        className="inline-flex min-h-10 w-[8.5rem] items-center justify-center gap-2 rounded-xl border border-[var(--chip-line)] bg-[var(--chip-bg)] px-3 py-2 text-sm font-semibold text-[var(--sea-ink)]"
         aria-expanded={open}
         aria-controls={menuId}
         aria-label={open ? 'Close dashboard menu' : 'Open dashboard menu'}
@@ -35,7 +38,7 @@ export default function MobileNav() {
         <nav
           id={menuId}
           aria-label="Dashboard"
-          className="dashboard-nav island-shell absolute right-0 top-full z-40 mt-2 w-56 max-w-[calc(100vw-2rem)] rounded-2xl p-3"
+          className="dashboard-nav dashboard-menu-panel absolute inset-x-0 top-full z-40 mt-2 rounded-2xl p-3"
         >
           <NavItems />
         </nav>
