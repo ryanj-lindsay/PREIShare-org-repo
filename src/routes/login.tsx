@@ -20,6 +20,25 @@ const signInWithPassword = createClientOnlyFn((email: string, password: string) 
   getSupabaseBrowserClient().auth.signInWithPassword({ email, password }),
 )
 
+/**
+ * What to tell the sponsor when sign-in fails. A wrong email and a wrong password get the same
+ * message, so the form never reveals whether an account exists. Supabase's own error text is not
+ * shown, so wording stays consistent even if Supabase changes it.
+ */
+function signInErrorMessage(code: string | undefined): string {
+  switch (code) {
+    case 'invalid_credentials':
+      return 'Incorrect email or password.'
+    case 'email_not_confirmed':
+      return 'Please confirm your email address using the link we sent, then sign in.'
+    case 'over_request_rate_limit':
+    case 'over_email_send_rate_limit':
+      return 'Too many sign-in attempts. Please wait a minute and try again.'
+    default:
+      return 'We could not sign you in. Please try again.'
+  }
+}
+
 export const Route = createFileRoute('/login')({
   validateSearch: (search: Record<string, unknown>): LoginSearch => ({
     redirect: safeDashboardPath(search.redirect),
@@ -40,7 +59,7 @@ function LoginPage() {
     if (!email || !password) return 'Enter your email and password.'
     // Browser client: public URL + anon key only. Supabase stores the session in cookies.
     const { error } = await signInWithPassword(email, password)
-    if (error) return error.message
+    if (error) return signInErrorMessage(error.code)
     await router.invalidate()
     await router.navigate({ to: returnTo ?? '/dashboard' })
     return null
