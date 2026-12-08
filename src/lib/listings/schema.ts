@@ -1,4 +1,4 @@
-import type { ListingInsert, ListingPropertyType, ListingRow, ListingStatusValue } from '../supabase/types'
+import type { ListingInsert, ListingPropertyType, ListingRow, ListingStatusValue } from '../supabase.types'
 
 /**
  * Validation for property listing input, shared by the server functions (src/server/listings.ts)

@@ -2,7 +2,7 @@ import { createServerFn } from '@tanstack/react-start'
 import { getAuthenticatedUser } from '../lib/auth/session'
 import type { FieldErrors, ListingRow } from '../lib/listings/schema'
 import { validateListingCreate, validateListingUpdate } from '../lib/listings/schema'
-import { createSupabaseServerClient } from '../lib/supabase/server'
+import { createSupabaseServerClient } from '../lib/supabase.server'
 
 /**
  * Server functions for a sponsor's property listings. They run only on the server: the browser

@@ -1,7 +1,8 @@
 import { Link, createFileRoute, redirect, useRouter } from '@tanstack/react-router'
+import { createClientOnlyFn } from '@tanstack/react-start'
 import EmailPasswordForm from '../../components/auth/EmailPasswordForm'
 import { getSessionUser } from '../../lib/auth/session'
-import { getSupabaseBrowserClient } from '../../lib/supabase/client'
+import { getSupabaseBrowserClient } from '../../lib/supabase.client'
 
 interface LoginSearch {
   /** Dashboard page to return to after signing in, set by the dashboard guard. */
@@ -12,6 +13,12 @@ interface LoginSearch {
 function safeDashboardPath(value: unknown): string | undefined {
   return typeof value === 'string' && value.startsWith('/dashboard') ? value : undefined
 }
+
+// Browser-only: signs in through the public browser client. createClientOnlyFn keeps this (and the
+// .client.ts import) out of the server bundle.
+const signInWithPassword = createClientOnlyFn((email: string, password: string) =>
+  getSupabaseBrowserClient().auth.signInWithPassword({ email, password }),
+)
 
 export const Route = createFileRoute('/auth/login')({
   validateSearch: (search: Record<string, unknown>): LoginSearch => ({
@@ -32,7 +39,7 @@ function LoginPage() {
   async function signIn(email: string, password: string): Promise<string | null> {
     if (!email || !password) return 'Enter your email and password.'
     // Browser client: public URL + anon key only. Supabase stores the session in cookies.
-    const { error } = await getSupabaseBrowserClient().auth.signInWithPassword({ email, password })
+    const { error } = await signInWithPassword(email, password)
     if (error) return error.message
     await router.invalidate()
     await router.navigate({ to: returnTo ?? '/dashboard' })

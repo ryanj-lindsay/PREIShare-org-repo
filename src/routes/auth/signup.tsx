@@ -1,8 +1,15 @@
 import { useState } from 'react'
 import { Link, createFileRoute, redirect, useRouter } from '@tanstack/react-router'
+import { createClientOnlyFn } from '@tanstack/react-start'
 import EmailPasswordForm from '../../components/auth/EmailPasswordForm'
 import { getSessionUser } from '../../lib/auth/session'
-import { getSupabaseBrowserClient } from '../../lib/supabase/client'
+import { getSupabaseBrowserClient } from '../../lib/supabase.client'
+
+// Browser-only: signs up through the public browser client. createClientOnlyFn keeps this (and the
+// .client.ts import) out of the server bundle.
+const signUpWithPassword = createClientOnlyFn((email: string, password: string, redirectTo: string) =>
+  getSupabaseBrowserClient().auth.signUp({ email, password, options: { emailRedirectTo: redirectTo } }),
+)
 
 export const Route = createFileRoute('/auth/signup')({
   beforeLoad: async () => {
@@ -21,11 +28,7 @@ function SignupPage() {
     if (password.length < 8) return 'Use a password of at least 8 characters.'
 
     // Browser client: public URL + anon key only.
-    const { data, error } = await getSupabaseBrowserClient().auth.signUp({
-      email,
-      password,
-      options: { emailRedirectTo: `${window.location.origin}/auth/login` },
-    })
+    const { data, error } = await signUpWithPassword(email, password, `${window.location.origin}/auth/login`)
     if (error) return error.message
 
     if (data.session) {
