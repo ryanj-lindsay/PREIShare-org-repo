@@ -56,8 +56,8 @@ Then open <http://localhost:3000>, or go straight to the dashboard at <http://lo
 | `src/routes/index.tsx` | The home page at `/` |
 | `src/routeTree.gen.ts` | Generated from `src/routes/` — never edit it by hand |
 | `src/components/` | Reusable UI pieces |
-| `src/components/layout/` | The dashboard shell: `AppShell`, `Sidebar`, `Header`, `NavItems`, `navConfig.ts` |
-| `src/components/dashboard/` | Dashboard widgets and page components |
+| `src/components/layout/` | Shared navigation data: `navConfig.ts` (the four dashboard links and titles) and `NavItems` |
+| `src/components/dashboard/` | The dashboard shell (`AppShell`, `Header`, `Sidebar`, `MobileNav`) plus widgets and page components |
 | `src/data/mock-dashboard.ts` | All dashboard sample data (`MOCK_*` constants) |
 | `src/types/` | Shared TypeScript types for investor listings (Sprint 2) |
 | `src/styles.css` | Tailwind entry point and the design's CSS variables |

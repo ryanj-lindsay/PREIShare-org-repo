@@ -28,7 +28,9 @@ function initials(name: string): string {
  */
 export default function Header({ title, investorLabel = 'Demo investor', actions }: HeaderProps) {
   return (
-    <header className="island-shell flex flex-wrap items-center justify-between gap-3 rounded-2xl px-5 py-4">
+    // relative z-30: the header (and MobileNav's open menu inside it) must stack above the
+    // page content below; without it the menu's links sit under the cards and cannot be tapped.
+    <header className="island-shell relative z-30 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-5 py-4">
       <div className="min-w-0">
         <p className="island-kicker m-0">PREIshare investor dashboard</p>
         <h1 className="m-0 text-2xl font-bold text-[var(--sea-ink)]">{title}</h1>

@@ -39,27 +39,10 @@
   border-radius: 0.75rem;
 }
 
-/* Phone and tablet widths: the sidebar collapses behind the header's Menu button
-   and opens as a full-width panel above the page content. */
-.dashboard-sidebar {
-  display: none;
-}
-.dashboard-sidebar[data-open='true'] {
-  display: block;
-}
+/* Nav links stack in a column in both the desktop Sidebar and the MobileNav menu.
+   Which of the two shows is set by Tailwind breakpoint classes on the components. */
 .dashboard-nav ul {
   flex-direction: column;
-}
-
-/* Desktop: the sidebar is always visible beside the content, and the Menu button is not needed. */
-@media (min-width: 1024px) {
-  .dashboard-sidebar,
-  .dashboard-sidebar[data-open='true'] {
-    display: block;
-  }
-  .dashboard-menu-button {
-    display: none;
-  }
 }
 
 /* Wide tables scroll inside their own panel instead of stretching the page. */
