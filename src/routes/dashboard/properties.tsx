@@ -1,4 +1,4 @@
-import { Outlet, createFileRoute, redirect, useChildMatches } from '@tanstack/react-router'
+import { Link, Outlet, createFileRoute, redirect, useChildMatches } from '@tanstack/react-router'
 import { createServerFn } from '@tanstack/react-start'
 import { documentTitle } from '../../components/layout/navConfig'
 import { getAuthenticatedUser } from '../../lib/auth/session'
@@ -102,14 +102,25 @@ function PropertyCard({ property }: { property: PropertyRow }) {
   )
 }
 
+function AddPropertyLink() {
+  return (
+    <Link to="/dashboard/properties/new" className="button-primary inline-flex min-h-10 items-center rounded-xl px-4 py-2 font-semibold">
+      Add a property
+    </Link>
+  )
+}
+
 function PropertiesList() {
   const result = Route.useLoaderData()
 
   return (
     <div className="space-y-6">
-      <p className="m-0 text-sm text-[var(--sea-ink-soft)]">
-        Buildings and land you own or manage. Saved in the database — only you can see them.
-      </p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="m-0 text-sm text-[var(--sea-ink-soft)]">
+          Buildings and land you own or manage. Saved in the database — only you can see them.
+        </p>
+        <AddPropertyLink />
+      </div>
 
       {!result.ok ? (
         <p role="alert" className="m-0 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
@@ -118,9 +129,10 @@ function PropertiesList() {
       ) : result.properties.length === 0 ? (
         <section className="island-shell rounded-2xl p-6 text-center">
           <h2 className="mb-2 mt-0 text-lg font-semibold text-[var(--sea-ink)]">No properties yet</h2>
-          <p className="m-0 text-sm text-[var(--sea-ink-soft)]">
+          <p className="mb-4 mt-0 text-sm text-[var(--sea-ink-soft)]">
             Properties you add will show up here.
           </p>
+          <AddPropertyLink />
         </section>
       ) : (
         <ul className="m-0 grid list-none gap-4 p-0 lg:grid-cols-2">
