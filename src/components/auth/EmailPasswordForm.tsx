@@ -92,7 +92,7 @@ export default function EmailPasswordForm({
       <button
         type="submit"
         disabled={busy}
-        className="min-h-10 w-full rounded-xl bg-[var(--lagoon-deep)] px-4 py-2 font-semibold text-white disabled:opacity-60"
+        className="min-h-10 w-full rounded-xl button-primary px-4 py-2 font-semibold disabled:opacity-60"
       >
         {busy ? 'Please wait…' : submitLabel}
       </button>

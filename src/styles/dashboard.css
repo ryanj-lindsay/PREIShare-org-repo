@@ -59,3 +59,17 @@
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
+
+/* Primary action (submit buttons and button-style links). A fixed dark teal so white text keeps
+   good contrast in light and dark themes; the link rules make a link styled this way keep its
+   white text instead of the global link color. */
+.button-primary,
+a.button-primary,
+a.button-primary:hover {
+  background: #2c7f86;
+  color: #fff;
+  text-decoration: none;
+}
+.button-primary:hover {
+  background: #246f76;
+}

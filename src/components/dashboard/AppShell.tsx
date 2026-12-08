@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useRouterState } from '@tanstack/react-router'
-import { findNavItem } from '../layout/navConfig'
+import { pageTitle } from '../layout/navConfig'
 import Header from './Header'
 import MobileNav from './MobileNav'
 import Sidebar from './Sidebar'
@@ -20,7 +20,9 @@ export interface AppShellProps {
  */
 export default function AppShell({ children, investorLabel, onSignOut }: AppShellProps) {
   const pathname = useRouterState({ select: (state) => state.location.pathname })
-  const title = findNavItem(pathname)?.title ?? 'Investor dashboard'
+  const title = pageTitle(pathname)
+  // Listings come from Postgres; the other dashboard pages still show MOCK_* sample data.
+  const showsMockData = !pathname.startsWith('/dashboard/listings')
 
   return (
     <div className="dashboard-shell page-wrap px-4 pb-10 pt-6 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-6">
@@ -32,6 +34,7 @@ export default function AppShell({ children, investorLabel, onSignOut }: AppShel
         <Header
           title={title}
           investorLabel={investorLabel}
+          mockData={showsMockData}
           actions={
             <>
               {onSignOut ? (

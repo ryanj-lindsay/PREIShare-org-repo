@@ -7,6 +7,8 @@ export interface HeaderProps {
   investorLabel?: string
   /** Optional controls on the right of the bar, such as the mobile menu button. */
   actions?: ReactNode
+  /** Show the "Mock data — not live" badge (pages that still use sample data). Defaults to true. */
+  mockData?: boolean
 }
 
 /** First letters of up to two words, for the placeholder avatar: "Demo Investor" → "DI". */
@@ -23,7 +25,7 @@ function initials(name: string): string {
  * Dashboard top bar: PREIshare branding, the current page's heading, a reminder that every
  * figure on the mock widgets is sample data, and who is signed in.
  */
-export default function Header({ title, investorLabel = 'Demo investor', actions }: HeaderProps) {
+export default function Header({ title, investorLabel = 'Demo investor', actions, mockData = true }: HeaderProps) {
   return (
     // relative z-30: the header (and MobileNav's open menu inside it) must stack above the
     // page content below; without it the menu's links sit under the cards and cannot be tapped.
@@ -33,9 +35,11 @@ export default function Header({ title, investorLabel = 'Demo investor', actions
         <h1 className="m-0 text-2xl font-bold text-[var(--sea-ink)]">{title}</h1>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-3 py-1 text-xs font-semibold text-[var(--sea-ink-soft)]">
-          Mock data — not live
-        </span>
+        {mockData ? (
+          <span className="rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-3 py-1 text-xs font-semibold text-[var(--sea-ink-soft)]">
+            Mock data — not live
+          </span>
+        ) : null}
         <span
           className="inline-flex max-w-full items-center gap-2 rounded-full border border-[var(--chip-line)] px-2 py-1 text-xs font-semibold text-[var(--sea-ink-soft)]"
           title="Signed in as"

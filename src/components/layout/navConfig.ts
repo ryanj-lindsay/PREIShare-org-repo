@@ -1,9 +1,10 @@
-/** The URLs of the four investor dashboard areas — the only pages under /dashboard. */
+/** The URLs of the dashboard areas that appear in the navigation. */
 export type DashboardPath =
   | '/dashboard'
   | '/dashboard/portfolio'
   | '/dashboard/deals'
   | '/dashboard/profile'
+  | '/dashboard/listings'
 
 /** One dashboard area: what the link says, where it goes, and the heading its page shows. */
 export interface NavItem {
@@ -24,12 +25,24 @@ export const navConfig: readonly NavItem[] = [
   { label: 'Portfolio', path: '/dashboard/portfolio', title: 'Your portfolio' },
   { label: 'Deals', path: '/dashboard/deals', title: 'Open deals' },
   { label: 'Profile', path: '/dashboard/profile', title: 'Your profile' },
+  { label: 'Listings', path: '/dashboard/listings', title: 'Your property listings' },
 ]
+
+/** Headings for dashboard pages that are not nav destinations themselves. */
+const extraTitles: Record<string, string> = {
+  '/dashboard/listings/new': 'New property listing',
+}
 
 /** The nav item for a URL path (a trailing slash is ignored), or undefined if it is not a dashboard page. */
 export function findNavItem(pathname: string): NavItem | undefined {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
   return navConfig.find((item) => item.path === path)
+}
+
+/** Heading for any dashboard URL: its nav item's title, or a known sub-page's title. */
+export function pageTitle(pathname: string): string {
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
+  return findNavItem(path)?.title ?? extraTitles[path] ?? 'Investor dashboard'
 }
 
 /** Browser tab title for a dashboard page, for example "Open deals · PREIshare". */
