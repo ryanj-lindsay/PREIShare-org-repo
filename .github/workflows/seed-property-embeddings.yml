@@ -1,0 +1,35 @@
+# Seeds the PREIshare sample catalog (data/sample-properties.json) with gte-small embeddings.
+# Runs only when started by hand: Actions → "Seed property embeddings" → Run workflow.
+# Needs three repository secrets (Settings → Secrets and variables → Actions):
+#   VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY
+# The service-role key exists only here, never in Vercel or app code (docs/env-var-checklist.md).
+name: Seed property embeddings
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Embed and check only, write nothing'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Seed catalog properties
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: npx --yes tsx scripts/seed-property-embeddings.ts ${{ inputs.dry_run && '--dry-run' || '' }}

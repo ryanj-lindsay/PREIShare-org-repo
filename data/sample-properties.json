@@ -1,0 +1,101 @@
+{
+  "$comment": "PREIshare sample catalog for semantic search (Sprint 5). Plain data, not code. Each row becomes a public catalog row in public.properties (sponsor_id NULL) with a gte-small embedding of title + blank line + description. ids are fixed so re-seeding updates rows instead of duplicating them. Listings are deliberately different in meaning so searches have clear winners: student rentals, a ski condo, a downtown office, farmland, a small-town fixer-upper, a family home near schools, a lakefront vacation cabin, and a mixed-use main-street building.",
+  "properties": [
+    {
+      "id": "5e1c0a01-0000-4000-8000-000000000001",
+      "title": "Walk-to-campus student duplex",
+      "description": "Two side-by-side units, each with four bedrooms, rented by the room to university students. Five-minute walk to campus and the main bus line, shared laundry, and leases that turn over every August.",
+      "address_line1": "812 N 400 E",
+      "city": "Orem",
+      "state": "UT",
+      "postal_code": "84057",
+      "property_type": "multi_family",
+      "unit_count": 2,
+      "status": "stabilized"
+    },
+    {
+      "id": "5e1c0a01-0000-4000-8000-000000000002",
+      "title": "Ski-in ski-out mountain condo",
+      "description": "A two-bedroom condo steps from the chairlift with a gas fireplace, boot room, and heated garage parking. Strong winter short-term rental demand; quieter summers with hiking and mountain-bike guests.",
+      "address_line1": "4000 Canyons Resort Dr, Unit 214",
+      "city": "Park City",
+      "state": "UT",
+      "postal_code": "84098",
+      "property_type": "condo",
+      "unit_count": 1,
+      "status": "owned"
+    },
+    {
+      "id": "5e1c0a01-0000-4000-8000-000000000003",
+      "title": "Downtown Class B office building",
+      "description": "Three-story office building leased to a law firm, an accounting practice, and a small software company on multi-year leases. Near light rail, with a surface parking lot and an older HVAC system due for replacement.",
+      "address_line1": "155 S Main St",
+      "city": "Salt Lake City",
+      "state": "UT",
+      "postal_code": "84111",
+      "property_type": "commercial",
+      "unit_count": 9,
+      "status": "owned"
+    },
+    {
+      "id": "5e1c0a01-0000-4000-8000-000000000004",
+      "title": "Irrigated farmland with water shares",
+      "description": "Eighty acres of flat, irrigated cropland currently growing alfalfa, sold with canal water shares and a metal equipment barn. No homes on the parcel; long-term hold with possible future residential rezoning.",
+      "address_line1": "2900 W 6000 S",
+      "city": "Spanish Fork",
+      "state": "UT",
+      "postal_code": "84660",
+      "property_type": "land",
+      "unit_count": null,
+      "status": "acquiring"
+    },
+    {
+      "id": "5e1c0a01-0000-4000-8000-000000000005",
+      "title": "Small-town fixer-upper bungalow",
+      "description": "A 1940s brick bungalow that needs a new roof, updated electrical, and a full kitchen remodel. Priced well below nearby renovated homes, a value-add flip or a long-term rental after the rehab.",
+      "address_line1": "37 E Center St",
+      "city": "Nephi",
+      "state": "UT",
+      "postal_code": "84648",
+      "property_type": "single_family",
+      "unit_count": 1,
+      "status": "renovating"
+    },
+    {
+      "id": "5e1c0a01-0000-4000-8000-000000000006",
+      "title": "Family home near top-rated schools",
+      "description": "A five-bedroom house on a quiet cul-de-sac within walking distance of an elementary and a junior high school, with a big fenced backyard, a playground nearby, and a three-car garage.",
+      "address_line1": "1462 E Willow Cove",
+      "city": "Lehi",
+      "state": "UT",
+      "postal_code": "84043",
+      "property_type": "single_family",
+      "unit_count": 1,
+      "status": "owned"
+    },
+    {
+      "id": "5e1c0a01-0000-4000-8000-000000000007",
+      "title": "Lakefront vacation cabin",
+      "description": "A log cabin with a private dock and boat slip on the lake, a wraparound deck, and room to sleep ten. Booked most summer weekends by families for boating, fishing, and paddleboarding.",
+      "address_line1": "88 Shoreline Rd",
+      "city": "Garden City",
+      "state": "UT",
+      "postal_code": "84028",
+      "property_type": "single_family",
+      "unit_count": 1,
+      "status": "stabilized"
+    },
+    {
+      "id": "5e1c0a01-0000-4000-8000-000000000008",
+      "title": "Main Street mixed-use building",
+      "description": "A historic two-story building with a coffee shop and a bookstore on the ground floor and four apartments upstairs. Retail and residential income on a walkable main street with steady foot traffic.",
+      "address_line1": "24 N Main St",
+      "city": "Logan",
+      "state": "UT",
+      "postal_code": "84321",
+      "property_type": "mixed_use",
+      "unit_count": 6,
+      "status": "owned"
+    }
+  ]
+}

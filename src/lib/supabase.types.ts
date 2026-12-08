@@ -134,7 +134,7 @@ export type Database = {
         /** The database fills id, sponsor_id (auth.uid()), status ('owned'), and timestamps. */
         Insert: {
           id?: string
-          sponsor_id?: string
+          sponsor_id?: string | null
           title: string
           description?: string | null
           embedding?: string | null
@@ -150,7 +150,7 @@ export type Database = {
         }
         Update: {
           id?: string
-          sponsor_id?: string
+          sponsor_id?: string | null
           title?: string
           description?: string | null
           embedding?: string | null
