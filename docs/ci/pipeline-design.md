@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This is the plain-language design for automated checks on every pull request to the PREIshare dashboard. It is the **source of truth for the GitHub Actions workflow** we write next (`.github/workflows/ci.yml`). It does **not** deploy anything and does **not** replace human review.
+This is the plain-language design for automated checks on every pull request to the PREIshare dashboard. It is the **source of truth for the GitHub Actions workflow** we write next (`.github/workflows/pr-ci.yml`). It does **not** deploy anything and does **not** replace human review.
 
 Inputs: `docs/ci/pr-pain-and-goals.md` (why), `docs/ci/ci-concepts-notes.md` (vocabulary and the "CI washing" traps to avoid), `docs/ci/project-ci-inventory.md` (what actually runs). Every command below comes from the inventory. Anything the inventory marked MISSING is a **gap**, not a step.
 
@@ -89,5 +89,5 @@ One job, `checks`, on `ubuntu-latest`, with a 10-minute timeout. The stages run 
 ## Open questions (for later, not blocking the YAML)
 
 - Which lint and test tools should the team adopt, and who owns adding the `lint` / `test` scripts?
-- Should `ci / checks` become a required status check on `main`? (A repo-admin setting.)
+- Should the `PR CI / checks` check become a required status check on `main`? (A repo-admin setting.)
 - Should we pin Node in `package.json` `engines` so local, CI, and Vercel can't drift?

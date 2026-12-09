@@ -1,0 +1,46 @@
+# PREIshare PR CI: automatic checks on every pull request.
+# Source of truth: docs/ci/pipeline-design.md (design) and docs/ci/project-ci-inventory.md (real scripts).
+# This first version only proves a clean install works; typecheck and build are added next.
+# It never deploys, never touches Supabase, uses no secrets, and never merges; humans decide that.
+
+name: PR CI
+
+on:
+  # Every PR into main, re-run on each new push to the PR branch.
+  pull_request:
+    branches: [main]
+  # main is what Vercel deploys, so it gets a recorded result too (documented in pipeline-design.md).
+  push:
+    branches: [main]
+  # "Run workflow" button for re-checking without a new commit.
+  workflow_dispatch:
+
+# Read the code, nothing else: no comments, pushes, merges, or deployments.
+permissions:
+  contents: read
+
+# A newer push to the same PR cancels the older, now-outdated run.
+concurrency:
+  group: pr-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          # Inventory: no engines/.nvmrc in the repo; Node 22 is what was verified clean.
+          node-version: 22
+          # Caches npm's download cache keyed on package-lock.json (not node_modules).
+          cache: npm
+
+      - name: Install dependencies (npm ci)
+        # Clean install exactly from package-lock.json; fails if it disagrees with package.json.
+        run: npm ci
