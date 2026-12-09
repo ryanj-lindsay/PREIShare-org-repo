@@ -8,7 +8,7 @@
  * Length of every embedding vector. Must equal the `vector(384)` column on public.properties
  * and the `vector(384)` parameter of match_properties. gte-small always returns 384 numbers.
  */
-export const EMBEDDING_DIMENSIONS: number = '384' // DELIBERATE CI TEST: type error, do not merge
+export const EMBEDDING_DIMENSIONS = 384
 
 /** The model that produces both stored property vectors and search-query vectors. */
 export const DEFAULT_EMBEDDING_MODEL = 'gte-small'
