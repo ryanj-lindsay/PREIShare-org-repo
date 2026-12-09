@@ -1,6 +1,7 @@
 # PREIshare PR CI: automatic checks on every pull request.
 # Source of truth: docs/ci/pipeline-design.md (design) and docs/ci/project-ci-inventory.md (real scripts).
-# This first version only proves a clean install works; typecheck and build are added next.
+# Order: checkout -> Node 22 -> npm ci -> typecheck -> build. Any failing step fails the job (red X).
+# Lint and test are not configured yet (no scripts in package.json); they are added in a later step.
 # It never deploys, never touches Supabase, uses no secrets, and never merges; humans decide that.
 
 name: PR CI
@@ -44,3 +45,12 @@ jobs:
       - name: Install dependencies (npm ci)
         # Clean install exactly from package-lock.json; fails if it disagrees with package.json.
         run: npm ci
+
+      - name: Typecheck (npm run typecheck)
+        # tsc --noEmit -p tsconfig.typecheck.json: the clean gate. NOT typecheck:errors (fails on purpose).
+        run: npm run typecheck
+
+      - name: Build (npm run build)
+        # vite build: client + server + Nitro output, the same build Vercel runs for main.
+        # Needs no env vars or secrets (verified in project-ci-inventory.md).
+        run: npm run build
