@@ -38,6 +38,8 @@ Missing common checks:
 - lint: **MISSING**
 - test: **MISSING**
 
+> **Update (step 9):** lint and test are no longer MISSING. `lint` = `eslint .` (ESLint + typescript-eslint + react-hooks, config in `eslint.config.js`) and `test` = `vitest run` (Vitest, config in `vitest.config.ts`) were added as dev-only dependencies. Both are headless-safe (Bucket A) and verified in a clean clone. The table above is kept as the original snapshot. See `docs/ci/ci-scripts-notes.md` for the current list.
+
 ## Bucket A — Headless-safe on GitHub-hosted runners
 
 Each of these needs only a clean checkout, the lockfile install, and public tooling. All were verified in a fresh clone **without any `.env` file**.

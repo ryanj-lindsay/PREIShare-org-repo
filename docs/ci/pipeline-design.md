@@ -21,13 +21,13 @@ One job, `checks`, on `ubuntu-latest`, with a 10-minute timeout. The stages run 
 1. **Checkout**: fetch the PR's code so the runner has the proposed changes.
 2. **Setup Node**: Node **22**. The repo pins no version (inventory: no `engines`, no `.nvmrc`); 22 is what we verified with and what the seed workflow already uses. (Pain: "works on my machine.")
 3. **Install dependencies**: `npm ci`, a clean install exactly from `package-lock.json`. It fails if the lockfile and `package.json` disagree.
-4. **Lint**: **gap**. No lint script or tool exists. The design includes a clearly labeled "Lint: not configured yet" note step so the gap is visible on every run. It must not pretend to pass anything.
+4. **Lint**: `npm run lint` (`eslint .`). *Update (step 9):* this was a gap. ESLint was added with a small TS + React-hooks config, and it runs first because it is the fastest check.
 5. **Typecheck**: `npm run typecheck`. Cheaper than a build and gives clearer errors, so it runs first. (Pain: "checks depend on memory.")
-6. **Test**: **gap**. No test runner or script exists. Same treatment as lint: a visible "not configured yet" note.
+6. **Test**: `npm run test` (`vitest run`). *Update (step 9):* this was a gap. Vitest was added with unit tests for the embedding and search helpers and the nav config. It runs once, without watch mode.
 7. **Build**: `npm run build`. Proves the TanStack Start client, server, and Nitro output still build, the same build Vercel runs after merge. It catches server-only code leaking into the browser bundle. (Pain: "broken code reaches `main` and Production.")
 
-**Order changes from the scaffold, with reasons:**
-- Lint and test are gaps, so their slots are placeholders, not checks.
+**Order, with reasons:**
+- Lint first (about 2 s), then typecheck, then tests (under 1 s), then the slowest step, build.
 - Typecheck runs before build because it takes about 5 s, while a build takes about 6 s and gives noisier errors. Both run in the same job, so `node_modules` is installed once.
 
 ## Commands / scripts (from inventory)
@@ -35,9 +35,9 @@ One job, `checks`, on `ubuntu-latest`, with a 10-minute timeout. The stages run 
 | Stage | Script or command (from `project-ci-inventory.md`) | Required on PR |
 | --- | --- | --- |
 | Install | `npm ci` | **Yes** |
-| Lint | **gap**: no `lint` script (MISSING) | No (shown as "not configured") |
+| Lint | `npm run lint` (`eslint .`), added in step 9 | **Yes** |
 | Typecheck | `npm run typecheck` (`tsc --noEmit -p tsconfig.typecheck.json`) | **Yes** |
-| Test | **gap**: no `test` script (MISSING) | No (shown as "not configured") |
+| Test | `npm run test` (`vitest run`), added in step 9 | **Yes** |
 | Build | `npm run build` (`vite build`) | **Yes** |
 
 **Deliberately not used:**
@@ -49,7 +49,6 @@ One job, `checks`, on `ubuntu-latest`, with a 10-minute timeout. The stages run 
 
 - Any required stage failing (install, typecheck, build) fails the job: a **red X** on the PR naming the failed step. The steps after it don't run.
 - No `continue-on-error: true` and no `|| true` on required gates.
-- The lint/test "not configured" notes only print a message. They can't fail, and they are clearly labeled as notes, not checks, so a green run never implies lint or tests passed.
 - A run that hits the 10-minute timeout counts as a failure.
 - Humans still decide the merge. CI only reports whether the automated gates passed. Making this check *required* in branch protection is a person's decision in GitHub settings, not something the workflow does.
 
@@ -71,7 +70,7 @@ One job, `checks`, on `ubuntu-latest`, with a 10-minute timeout. The stages run 
 - **No production deploy**, and no Vercel preview deploy from CI. Vercel's own Git integration keeps deploying `main`.
 - **No live Supabase mutations:** no migrations, no seed script (it stays manual-only in `seed-property-embeddings.yml`), no calls to the `embed` function or the live search API.
 - **No merge, approval, auto-fix commits, or AI decisions.** Merge approval stays with humans; AI review prompts (a later step) only assist them.
-- Adding lint or test tooling (ESLint, Vitest). That's follow-up work; the design reserves their slots.
+- A large test suite or browser end-to-end tests. Step 9 adds only small, offline unit tests.
 - Deno checking of `supabase/functions/`, end-to-end and browser tests, and performance tests.
 
 ## How each gate maps to a pain
@@ -83,11 +82,11 @@ One job, `checks`, on `ubuntu-latest`, with a 10-minute timeout. The stages run 
 | `npm run typecheck` | Checks depend on memory, especially for AI-written changes |
 | `npm run build` | Broken code reaches `main` and Production |
 | Red X with the step name on the PR | Reviewers redo machine work |
-| Lint/test "not configured" notes | No lint or test scripts exist yet (the gap stays visible) |
+| `npm run lint` + `npm run test` | No lint or test scripts existed (added in step 9) |
 | Read-only, no secrets, no merge | No line between machine and human judgment |
 
 ## Open questions (for later, not blocking the YAML)
 
-- Which lint and test tools should the team adopt, and who owns adding the `lint` / `test` scripts?
+- Which more tests should come next (server functions, listing validation), and who owns them?
 - Should the `PR CI / checks` check become a required status check on `main`? (A repo-admin setting.)
 - Should we pin Node in `package.json` `engines` so local, CI, and Vercel can't drift?

@@ -1,7 +1,7 @@
 # PREIshare PR CI: automatic checks on every pull request.
 # Source of truth: docs/ci/pipeline-design.md (design) and docs/ci/project-ci-inventory.md (real scripts).
-# Order: checkout -> Node 22 -> npm ci -> typecheck -> build. Any failing step fails the job (red X).
-# Lint and test are not configured yet (no scripts in package.json); they are added in a later step.
+# Order: checkout -> Node 22 -> npm ci -> lint -> typecheck -> test -> build. Any failing step fails
+# the job (red X) and names the step. Local mirror of every step: docs/ci/ci-scripts-notes.md.
 # It never deploys, never touches Supabase, uses no secrets, and never merges; humans decide that.
 
 name: PR CI
@@ -46,9 +46,17 @@ jobs:
         # Clean install exactly from package-lock.json; fails if it disagrees with package.json.
         run: npm ci
 
+      - name: Lint (npm run lint)
+        # eslint . with eslint.config.js (TS + React hooks rules). Fastest check, so it runs first.
+        run: npm run lint
+
       - name: Typecheck (npm run typecheck)
         # tsc --noEmit -p tsconfig.typecheck.json: the clean gate. NOT typecheck:errors (fails on purpose).
         run: npm run typecheck
+
+      - name: Test (npm run test)
+        # vitest run: single non-watch run of src/**/*.test.ts. Unit tests only; no network, no Supabase.
+        run: npm run test
 
       - name: Build (npm run build)
         # vite build: client + server + Nitro output, the same build Vercel runs for main.

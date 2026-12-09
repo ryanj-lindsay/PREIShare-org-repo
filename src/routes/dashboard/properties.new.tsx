@@ -18,8 +18,7 @@ import { PROPERTY_STATUSES } from './properties'
  * 20250315000000_enable_pgvector_properties.sql (name → title).
  */
 
-const FIELDS = ['title', 'address_line1', 'city', 'state', 'postal_code', 'property_type', 'unit_count', 'status'] as const
-type Field = (typeof FIELDS)[number]
+type Field = 'title' | 'address_line1' | 'city' | 'state' | 'postal_code' | 'property_type' | 'unit_count' | 'status'
 type FieldErrors = Partial<Record<Field, string>>
 type PropertyValues = Omit<PropertyInsert, 'id' | 'sponsor_id' | 'description' | 'embedding' | 'created_at' | 'updated_at'>
 
