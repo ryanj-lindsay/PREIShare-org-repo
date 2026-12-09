@@ -7,10 +7,14 @@
 name: PR CI
 
 on:
-  # Every PR into main, re-run on each new push to the PR branch.
+  # The quality gate: every PR into main (the branch Vercel deploys to Production).
+  # Explicit types so CI re-runs when new commits are pushed to an open PR (synchronize)
+  # and when a closed PR is reopened. PRs into other branches do not run this workflow.
   pull_request:
     branches: [main]
-  # main is what Vercel deploys, so it gets a recorded result too (documented in pipeline-design.md).
+    types: [opened, synchronize, reopened]
+  # A recorded result for every commit that lands on main (merges or direct pushes), so
+  # Production always has a matching green/red check (docs/ci/pipeline-design.md).
   push:
     branches: [main]
   # "Run workflow" button for re-checking without a new commit.
@@ -20,10 +24,12 @@ on:
 permissions:
   contents: read
 
-# A newer push to the same PR cancels the older, now-outdated run.
+# One run at a time per workflow + PR (or branch for pushes). On a PR, a newer push cancels the
+# older, now-outdated run, so reviewers only see the result for the latest code. Runs on main are
+# queued instead of cancelled, so every commit that reaches Production keeps its own result.
 concurrency:
-  group: pr-ci-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: pr-ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   checks:
